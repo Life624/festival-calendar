@@ -1,0 +1,38 @@
+name: Update festival calendar
+
+on:
+  schedule:
+    # Jan 1 00:00 Asia/Shanghai = Dec 31 16:00 UTC
+    - cron: "0 16 31 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install sxtwl lunardate
+
+      - name: Regenerate calendar (past 5 years + current + future 4)
+        run: python3 generate.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- festivals.ics; then
+            echo "No changes."
+          else
+            git add festivals.ics
+            git commit -m "chore: regenerate festival calendar for $(TZ=Asia/Shanghai date +%Y)"
+            git push
+          fi
