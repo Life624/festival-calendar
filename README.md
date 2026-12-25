@@ -7,8 +7,10 @@
 1. 复制订阅链接：
 
    ```
-   webcal://raw.githubusercontent.com/Life624/festival-calendar/main/festivals.ics
+   https://life624.github.io/festival-calendar/festivals.ics
    ```
+
+   备用链接（内容相同）：`https://raw.githubusercontent.com/Life624/festival-calendar/main/festivals.ics`、`https://cdn.jsdelivr.net/gh/Life624/festival-calendar@main/festivals.ics`
 
 2. iPhone 打开「设置 → 日历 → 账户 → 添加账户 → 其他 → 添加已订阅日历」，粘贴链接即可。
 3. 之后日历会自动同步更新，不需要换链接。
