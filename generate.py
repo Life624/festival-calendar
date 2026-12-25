@@ -10,6 +10,12 @@ when run in late 2026). Scheduled runs use no override.
 
 Dependencies: sxtwl (solar terms), lunardate (lunar calendar).
 No 调休上班 days, no birthdays.
+
+数据口径：二十四节气与中国农历节日以中国科学院紫金山天文台历书
+（《中国天文年历》）为准；生成结果已用香港天文台公历农历对照表
+（hko.gov.hk T{year}c.txt）逐年核验。
+注意：sxtwl.JD2DD 返回的已经是北京时间（UTC+8），切勿再加 8 小时，
+否则晚间交节的节气会被推到次日（2026-12-25 修复此 bug）。
 """
 import datetime
 import os
@@ -45,8 +51,8 @@ def solar_terms(year):
     for y in (year - 1, year):
         for item in sxtwl.getJieQiByYear(y):
             d = sxtwl.JD2DD(item.jd)
-            dt = (datetime.datetime(d.Y, d.M, d.D, int(d.h), int(d.m), int(d.s))
-                  + datetime.timedelta(hours=8))  # UTC -> Asia/Shanghai
+            # JD2DD already returns Beijing time (UTC+8); do NOT add 8h.
+            dt = datetime.datetime(d.Y, d.M, d.D, int(d.h), int(d.m), int(d.s))
             if dt.year == year:
                 terms[JIEQI[item.jqIndex]] = dt.date()
     assert len(terms) == 24, f"{year}: expected 24 solar terms, got {len(terms)}"
