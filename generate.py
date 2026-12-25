@@ -99,7 +99,7 @@ def build_ics(base_year):
         "PRODID:-//Lulu//Festivals//CN",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
-        "X-WR-CALNAME:节气与节日（鹿鹿）",
+        "X-WR-CALNAME:中国大陆节日（修订版）",
         "X-WR-TIMEZONE:Asia/Shanghai",
         "REFRESH-INTERVAL;VALUE=DURATION:P7D",
         "X-PUBLISHED-TTL:P7D",
